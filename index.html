@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --cream: #f7f3ee;
+            --ink: #1a1410;
+            --warm-mid: #8b7355;
+            --accent: #c9a96e;
+            --accent-light: rgba(201, 169, 110, 0.15);
+            --card-bg: #fffdf9;
+            --border: rgba(139, 115, 85, 0.2);
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--cream);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Grain overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.5;
+        }
+
+        /* Background decorative elements */
+        .bg-circle {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .bg-circle-1 {
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(201,169,110,0.12) 0%, transparent 70%);
+            top: -200px; right: -100px;
+            animation: drift 18s ease-in-out infinite alternate;
+        }
+        .bg-circle-2 {
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(139,115,85,0.08) 0%, transparent 70%);
+            bottom: -150px; left: -100px;
+            animation: drift 22s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes drift {
+            from { transform: translate(0, 0) scale(1); }
+            to   { transform: translate(30px, 20px) scale(1.05); }
+        }
+
+        /* Card */
+        #login-container {
+            position: relative;
+            z-index: 1;
+            background: var(--card-bg);
+            padding: 56px 52px 52px;
+            border-radius: 4px;
+            width: 100%;
+            max-width: 440px;
+            border: 1px solid var(--border);
+            box-shadow:
+                0 2px 4px rgba(26,20,16,0.04),
+                0 12px 40px rgba(26,20,16,0.08),
+                0 40px 80px rgba(26,20,16,0.06);
+            opacity: 0;
+            transform: translateY(24px);
+            animation: reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+        }
+
+        @keyframes reveal {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Decorative top line */
+        #login-container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 52px; right: 52px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 44px;
+        }
+
+        .monogram {
+            width: 48px; height: 48px;
+            border: 1.5px solid var(--accent);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 20px;
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: var(--accent);
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 400;
+            color: var(--ink);
+            letter-spacing: -0.3px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: var(--warm-mid);
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        /* Inputs */
+        .input-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--warm-mid);
+            margin-bottom: 10px;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            color: var(--ink);
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        input::placeholder {
+            color: rgba(139,115,85,0.4);
+        }
+
+        input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-light);
+        }
+
+        /* Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 8px 0 28px;
+        }
+
+        .divider-line {
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .divider-dot {
+            width: 4px; height: 4px;
+            border-radius: 50%;
+            background: var(--accent);
+            opacity: 0.6;
+        }
+
+        /* Button */
+        button {
+            width: 100%;
+            padding: 15px;
+            background: var(--ink);
+            color: var(--cream);
+            border: none;
+            border-radius: 2px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        button::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent 0%, rgba(201,169,110,0.15) 50%, transparent 100%);
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+        }
+
+        button:hover {
+            background: #2d2318;
+            transform: translateY(-1px);
+        }
+
+        button:hover::after {
+            transform: translateX(100%);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        .footer-link {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 12px;
+            color: var(--warm-mid);
+            letter-spacing: 0.3px;
+        }
+
+        .footer-link a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* ── Welcome screen ── */
+        #welcome-screen {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: var(--ink);
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        #welcome-screen.visible {
+            display: flex;
+        }
+
+        #welcome-screen.faded-in {
+            opacity: 1;
+        }
+
+        .welcome-word {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 6vw, 5rem);
+            font-weight: 700;
+            color: var(--cream);
+            letter-spacing: -1px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .welcome-word.show { opacity: 1; transform: translateY(0); }
+
+        .welcome-name {
+            color: var(--accent);
+        }
+
+        .welcome-line {
+            width: 60px;
+            height: 1px;
+            background: var(--accent);
+            margin: 20px auto 0;
+            opacity: 0;
+            transform: scaleX(0);
+            transition: opacity 0.4s ease 0.5s, transform 0.5s ease 0.5s;
+            transform-origin: left;
+        }
+
+        .welcome-line.show { opacity: 1; transform: scaleX(1); }
+
+        /* Fade-out transition for card */
+        .fade-out {
+            opacity: 0 !important;
+            transform: translateY(-16px) !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-circle bg-circle-1"></div>
+    <div class="bg-circle bg-circle-2"></div>
+
+    <div id="login-container">
+        <div class="header">
+            <div class="monogram">J</div>
+            <h2>Hello!</h2>
+            <p class="subtitle">Sign in to continue</p>
+        </div>
+
+        <div class="input-group">
+            <label>Username</label>
+            <div class="input-wrap">
+                <input type="text" id="username" placeholder="your username" spellcheck="false" autocomplete="off">
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <div class="input-wrap">
+                <input type="password" id="password" placeholder="••••••••">
+            </div>
+        </div>
+
+        <div class="divider">
+            <div class="divider-line"></div>
+            <div class="divider-dot"></div>
+            <div class="divider-line"></div>
+        </div>
+
+        <button id="submitBtn">Sign In</button>
+
+    </div>
+
+    <div id="welcome-screen">
+        <div class="welcome-word" id="welcomeText"></div>
+        <div class="welcome-line" id="welcomeLine"></div>
+    </div>
+
+    <script>
+        const submitBtn = document.getElementById('submitBtn');
+        const loginContainer = document.getElementById('login-container');
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const welcomeText = document.getElementById('welcomeText');
+        const welcomeLine = document.getElementById('welcomeLine');
+
+        submitBtn.addEventListener('click', function () {
+            const user = document.getElementById('username').value.trim();
+            const pass = document.getElementById('password').value;
+            const isValid = pass.length > 8 && /[A-Z]/.test(pass) && /[a-z]/.test(pass);
+
+            if (!isValid) {
+                alert("Password criteria not met:\n• More than 8 characters\n• Contains uppercase letter\n• Contains lowercase letter");
+                return;
+            }
+
+            loginContainer.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            loginContainer.classList.add('fade-out');
+
+            setTimeout(() => {
+                loginContainer.style.display = 'none';
+                welcomeText.innerHTML = `Welcome, <span class="welcome-name">${user}</span>`;
+                welcomeScreen.classList.add('visible');
+
+                setTimeout(() => {
+                    welcomeScreen.classList.add('faded-in');
+                    setTimeout(() => {
+                        welcomeText.classList.add('show');
+                        welcomeLine.classList.add('show');
+                    }, 300);
+                }, 50);
+            }, 500);
+        });
+    </script>
+</body>
+</html>
